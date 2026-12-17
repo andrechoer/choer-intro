@@ -695,7 +695,7 @@ let saved=null;try{saved=localStorage.getItem(VK)}catch(e){}if(saved){$('vrem').
 
 /* Botão de localização: abre o Google Maps para compartilhar em tempo real; "agora" manda um link avulso */
 (function(){const $=id=>document.getElementById(id),p=$('locp'),b=$('locbtn');if(!p||!b)return;
-const LIVE='';const close=()=>{p.hidden=true;b.focus()};
+const LIVE='https://maps.app.goo.gl/KYPwe5gYwtU8WMZy5';const close=()=>{p.hidden=true;b.focus()};
 if(LIVE&&LIVE.indexOf('__')<0){b.onclick=()=>window.open(LIVE,'_blank','noopener');return}
 if(!b.onclick)b.onclick=()=>{p.hidden=false;$('locmsg').textContent='';$('locx').focus()};
 $('locx').onclick=close;p.onclick=e=>{if(e.target===p)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});
