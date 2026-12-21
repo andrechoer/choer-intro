@@ -241,13 +241,42 @@ footer b{font:900 30px/1 var(--D);text-transform:uppercase;color:var(--sun);disp
 button.cki{font-weight:600;color:var(--ink)}button.cki:hover{background:var(--sun)}
 .cki .mk{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
 .mb .act button.go{flex:1;min-height:54px}
+.card{cursor:pointer}.card .hr{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mib{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border:2px solid var(--ink);background:var(--ink);color:var(--sun);font:800 19px/1 var(--D);cursor:pointer}
+.mib svg{width:20px;height:20px}.mib.v{background:#c7372f;color:#fff}
+.mib:hover{background:var(--sun);color:var(--ink)}
+.card .cmb{position:absolute;right:6px;bottom:6px;display:flex;gap:6px}
+.card .im{background-position:center 35%}
+.mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 8px}.mrow b{font:800 18px/1 var(--D);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.mstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.dgal .mstrip{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.th{position:relative;padding:0;border:3px solid var(--ink);background:#222;aspect-ratio:9/16;overflow:hidden;cursor:pointer}
+.th img{width:100%;height:100%;object-fit:cover;display:block}.th:hover{outline:3px solid var(--sun)}
+.th .pl2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#000a;color:#fff;display:flex;align-items:center;justify-content:center;padding:9px 7px 9px 11px}
+.th .pl2 svg{width:100%;height:100%}
+.dgal{background:var(--paper);border:4px solid var(--ink);border-top:0;padding:14px 22px 18px}
+.dgal h4{font:900 26px/1 var(--D);text-transform:uppercase;margin:0 0 4px}.dgal .note{margin:0 0 10px}
+.plm{display:inline-flex;gap:3px;margin-left:4px}.plm svg{width:16px;height:16px}
+.pmb{display:flex;gap:6px;margin-top:8px}
+.lb{position:fixed;inset:0;z-index:5000;background:#0c0a08f2;display:flex;flex-direction:column;align-items:center;padding:8px 8px 12px;color:#fff}
+.lb[hidden]{display:none}
+.lbtop{width:100%;max-width:720px;display:flex;justify-content:space-between;align-items:center;font:800 20px/1 var(--D);letter-spacing:.05em}
+.lbtop button{width:48px;height:48px;border:3px solid #fff;background:var(--sun);color:var(--ink);font-size:24px;font-weight:800}
+.lbm{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:8px 0}
+.lbm img,.lbm video{max-width:100%;max-height:100%;border:3px solid #fff;background:#000}
+.lbc{margin:0;max-width:720px;text-align:center;font-size:15px;line-height:1.5}.lbc b{font:900 22px/1.1 var(--D);text-transform:uppercase}
+.lbc a,.lbpl{color:var(--sun);font-weight:700}.lbpl{background:none;border:0;padding:0;text-decoration:underline;font:inherit;font-weight:700;color:var(--sun);cursor:pointer}
+.lbp,.lbn2{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:74px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);font:900 48px/1 var(--D)}
+.lbp{left:8px}.lbn2{right:8px}.lbp[hidden],.lbn2[hidden]{display:none}
+@media(max-width:600px){.lbp,.lbn2{width:42px;height:60px;font-size:38px;top:auto;bottom:90px;transform:none}}
+
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Menu principal"><div class="wrap">
 <div class="brow"><a class="brand" href="#topo"><span data-i="sol" data-c="#f2bd2c" style="width:32px;height:32px;display:inline-block"></span>Montevideo listo</a></div>
 <div class="menu" id="menu">
-<a href="#antes">Antes</a><a href="#dias">Dia a dia</a><a href="#mapa">Mapa</a><a href="#numeros">Números</a><a href="#checklist">Checklist</a><a href="#aprendemos">Aprendemos</a><a href="#playlist">Trilha</a>
+<a href="#antes">Antes</a><a href="#dias">Dia a dia</a><a href="#mapa">Mapa</a><a href="#lugares">Lugares</a><a href="#numeros">Números</a><a href="#checklist">Checklist</a><a href="#aprendemos">Aprendemos</a><a href="#playlist">Trilha</a>
 </div></div></nav>
 
 <header class="hero" id="topo"><div class="wrap">
@@ -297,7 +326,12 @@ button.cki{font-weight:600;color:var(--ink)}button.cki:hover{background:var(--su
 <div class="sh"><div class="bx" style="background:#7fb2dd"><span data-i="mapa" data-c="#1c1813"></span></div><div><h2>Mapa da viagem</h2><p>Os lugares por onde passamos. Cada pino foi posicionado pelo endereço escrito. Toque num pino para ver o que aconteceu ali.</p></div></div>
 <div class="chips" id="cchips" role="group" aria-label="Categorias do mapa"></div>
 <div id="map" role="region" aria-label="Mapa interativo dos lugares da viagem"></div>
-<p class="note">Sem pino, porque não temos o endereço: o almoço de trabalhadores da quinta, a sorveteria da San José, o grupo de candombe e o ginásio do Peñarol.</p>
+<p class="note">Sem pino, porque não temos o endereço: o almoço de trabalhadores da quinta, a sorveteria da San José e o grupo de candombe.</p>
+</div></section>
+
+<section class="s" id="lugares"><div class="wrap">
+<div class="sh"><div class="bx" style="background:#1f4e8c"><span data-i="museu" data-c="#1c1813"></span></div><div><h2>Lugares</h2><p>Cada lugar com o que fizemos lá, o dia e as nossas fotos e vídeos. Toque no ícone de foto ou de vídeo para ver.</p></div></div>
+<div id="cards"></div>
 </div></section>
 
 <section class="s" id="numeros"><div class="wrap">
@@ -336,6 +370,8 @@ button.cki{font-weight:600;color:var(--ink)}button.cki:hover{background:var(--su
 <dialog id="dlg" aria-labelledby="dt"><div id="dc"></div></dialog>
 
 <script src="leaflet/leaflet.js"></script>
+<script src="m/media.js"></script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotos e vídeos" hidden><div class="lbtop"><span id="lbn"></span><button type="button" id="lbx" aria-label="Fechar">✕</button></div><div class="lbm" id="lbm"></div><p class="lbc" id="lbc"></p><button type="button" class="lbp" id="lbp" aria-label="Anterior">‹</button><button type="button" class="lbn2" id="lbnx" aria-label="Próxima">›</button></div>
 <script>
 /* Pictogramas "Montevidéu" — família outline, grade 48×48, traço 3, pontas redondas. */
 const ICONS={
@@ -395,7 +431,7 @@ const P=[
 {id:"madison",n:"Bar Madison",c:"food",a:"Andes 1403, Centro",b:"Centro",lat:-34.9052839,lon:-56.1983786,geo:"Endereço com número localizado no mapa",d:"Consultado na sexta: lechón asado e milanesa napolitana, com preços não publicados online."},
 {id:"enigma",n:"Enigma Games",c:"achado",a:"Pablo de María 1301 esq. Chaná, Cordón",b:"Cordón",ig:"@enigmagamesuy",lat:-34.9039653,lon:-56.1713805,geo:"Endereço com número localizado no mapa",d:"Loja-café de jogos de tabuleiro perto do Mercado Ferrando, achada no caminho na sexta. Ficou como plano B para domingo de chuva, e jogar lá ficou para a próxima."},
 {id:"zitarrosa",n:"Sala Zitarrosa",c:"show",a:"Av. 18 de Julio 1012, Centro",b:"Centro",ig:"@sala_zitarrosa",lat:-34.906255,lon:-56.19446,geo:"Endereço com número localizado no mapa",d:"Sexta à noite: Piazzolla com a Filarmónica de Montevidéu, gratuito por ordem de chegada. Fila gigante às 19h20, ainda na rua, e entramos. A sala tem 531 lugares. No domingo descobrimos que não há visita guiada aos domingos."},
-{id:"cagancha",n:"Plaza Cagancha",c:"see",a:"Av. 18 de Julio y Rondeau, Centro",b:"Centro",lat:-34.905441,lon:-56.1914394,geo:"Posicionado na esquina da Rondeau com a 18 de Julio",d:"Daqui saiu o ônibus 121 para Pocitos no sábado. Ver a praça iluminada à noite ficou para a próxima."},
+{id:"cagancha",n:"Plaza Cagancha",c:"see",a:"Av. 18 de Julio y Rondeau, Centro",b:"Centro",lat:-34.905441,lon:-56.1914394,geo:"Posicionado na esquina da Rondeau com a 18 de Julio",d:"Na esquina do nosso hotel e trajeto de todos os dias: vimos a praça iluminada todas as noites, da primeira à última. Daqui saiu o ônibus 121 para Pocitos no sábado."},
 {id:"letreiro",n:"Letras de Montevideo",c:"see",a:"Rambla de Kibón, Pocitos",b:"Pocitos",lat:-34.911451,lon:-56.138432,geo:"Pela referência Kibón; não há número de porta",d:"O ônibus 121 nos deixou na Rambla República del Perú, perto das letras."},
 {id:"pocitos",n:"Praia de Pocitos",c:"see",a:"Rambla República del Perú esq. Gabriel Pereira, Pocitos",b:"Pocitos",lat:-34.9116411,lon:-56.1456484,geo:"Ponto da Rambla mais próximo da Gabriel Pereira",d:"Sábado de manhã: André e Antônio entraram na água e se molharam sem calção de banho. Secamos num banco da Rambla, na esquina com a Gabriel Pereira, de onde saiu o ônibus 116 de volta."},
 {id:"expreso",n:"Expreso Pocitos",c:"food",a:"Juan Benito Blanco 956 esq. Av. Brasil, Pocitos",b:"Pocitos",lat:-34.9140058,lon:-56.1491806,geo:"Endereço com número localizado no mapa",d:"Almoço de sábado num clássico desde 1910: três pratos individuais de carne com batata. Meio caros, mas valeu a pena."},
@@ -406,7 +442,9 @@ const P=[
 {id:"hispano",n:"Bar Hispano",c:"food",a:"San José 1050 esq. Río Negro, Centro",b:"Centro",lat:-34.907136,lon:-56.1936763,geo:"Endereço com número localizado no mapa",d:"Almoço de domingo. Na San José ficam os restaurantes caros que descartamos (Los Leños, Ramona, El Fogón); o Hispano é o bodegón de verdade."},
 {id:"flora",n:"Flora Café",c:"achado",a:"Canelones 892, Barrio Sur",b:"Barrio Sur",lat:-34.9092318,lon:-56.1969718,geo:"Endereço com número localizado no mapa",d:"Passamos por ele no domingo à tarde, caminhando pelo Barrio Sur."},
 {id:"berna",n:"Berna Home",c:"achado",a:"Andes 1252 esq. Soriano, Centro",b:"Centro",lat:-34.9082816,lon:-56.1979122,geo:"Esquina de Andes com Soriano",d:"Loja de móveis, fechada no domingo. Passamos em frente na tarde de espera."},
-{id:"solis",n:"Atrás do Teatro Solís",c:"achado",a:"Teatro Solís, Buenos Aires esq. Bartolomé Mitre, Ciudad Vieja",b:"Ciudad Vieja",ig:"@teatrosolis",lat:-34.907879,lon:-56.201,geo:"Pelo Teatro Solís; o prédio da escadaria fica logo atrás",d:"Pausa de domingo na escadaria de um prédio contemporâneo atrás do teatro, contemplando o contraste do novo com o antigo e a Rambla. Arquitetura olhando arquitetura."},
+{id:"solis",n:"Teatro Solís",c:"achado",a:"Teatro Solís, Buenos Aires esq. Bartolomé Mitre, Ciudad Vieja",b:"Ciudad Vieja",ig:"@teatrosolis",lat:-34.907879,lon:-56.201,geo:"Pelo Teatro Solís; o prédio da escadaria fica logo atrás",d:"Pausa de domingo na escadaria de um prédio contemporâneo atrás do teatro, contemplando o contraste do novo com o antigo e a Rambla. Arquitetura olhando arquitetura."},
+{id:"oro",n:"Oro del Rhin",c:"achado",a:"Colonia 887, Centro",b:"Centro",lat:-34.9052475,lon:-56.1972412,geo:"Endereço com número localizado no mapa",d:"A fachada do Oro del Rhin, fotografada na sexta-feira."},
+{id:"penarol",n:"Palacio Peñarol",c:"achado",a:"Galicia, Aguada",b:"Aguada",lat:-34.898892,lon:-56.1827139,geo:"Edifício do Palacio Peñarol no mapa, na rua Galicia",d:"Ginásio de basquete do Peñarol. Passamos em frente no domingo, no caminho da feira, e o Antônio posou com o escudo."},
 {id:"mnav",n:"MNAV · Museo Nacional de Artes Visuales",c:"prox",a:"Tomás Giribaldi 2283, Parque Rodó",b:"Parque Rodó",ig:"@mnav_uruguay",lat:-34.913839,lon:-56.164972,geo:"Endereço com número localizado no mapa",d:"Gratuito, de terça a domingo, das 13h às 20h. Era a opção do domingo à tarde, mas longe demais para o relógio: risco recusado. Fica para a próxima."},
 {id:"torres",n:"Museo Torres García",c:"prox",a:"Peatonal Sarandí 683, Ciudad Vieja",b:"Ciudad Vieja",lat:-34.90646,lon:-56.201376,geo:"Endereço com número localizado no mapa",d:"Fica para a próxima viagem."}
 ];
@@ -427,7 +465,8 @@ const DAYS=[
 ["Noite","Convite de um amigo uruguaio que mora em Montevidéu: jantar no Mercado Ferrando, mercado gastronômico numa antiga fábrica de móveis, no Cordón.","fix",["ferrando"]],
 ["Volta","De Uber, na chuva: R$ 85 por um trecho curto. Foi aí que nasceu a regra: Uber é caríssimo, fora de cogitação, só em urgência.","regra",[]],
 ["Fim de noite","Hamburguesa num trailer de lanches uruguaios aberto 24h, em frente ao hotel, com a chuva fina que não parava desde o início da noite.","achado",["hotel"]],
-["Não deu","O Mirador da Intendencia e a Plaza Cagancha à noite ficaram para outro dia.","nao",["mirador","cagancha"]]]},
+["Noite","Plaza Cagancha iluminada, na esquina do hotel. Vimos a praça assim todas as noites, da primeira à última.","",["cagancha"]],
+["Não deu","O Mirador da Intendencia ficou para outro dia.","nao",["mirador"]]]},
 {k:"18",lab:"Sex 18",t:"Sexta 18/12 · Centenário de ônibus e Piazzolla",wx:"Chuva forte prevista para a tarde: o passeio no parque foi encurtado.",ph:"centenario",s:[
 ["Manhã","Café da manhã no hotel, com muitas medialunas. Isso se repetiu no sábado e no domingo.","",["hotel"]],
 ["Regra nova","Daqui em diante, ônibus urbano em dinheiro e caminhada. Sem cartão STM: $U 64 por pessoa, $U 192 para os três por trecho, com o Antônio pagando inteira.","regra",[]],
@@ -471,9 +510,9 @@ const DAYS=[
 ["Manhã","Descanso até umas 9h30, café da manhã e almoço com os pais do André.","",[]]]}
 ];
 const CK=[
-["Fizemos, e estava no roteiro","fiz",[["Palacio Salvo","salvo"],["Museo Andes 1972","andes"],["Plaza Independencia","pindep"],["Mausoleo de Artigas","mausoleo"],["Estádio Centenário","centenario"],["Pocitos","pocitos"],["Piazzolla na Sala Zitarrosa","zitarrosa"],["Agarrate Catalina","maua"],["Cuatro Pesos de Propina","palco"],["Feira de Tristán Narvaja","tristan"],["Mirador da Intendencia","mirador"],["Mercado Ferrando","ferrando"],["Mercado del Puerto (visita)","mercado"]]],
-["Achamos no caminho, sem estar na lista","achado",[["Museo Figari","figari"],["Café Brasilero, com a foto estilo Eduardo Galeano do Antônio","brasilero"],["Grupo de candombe desfilando",""],["Ginásio de basquete do Peñarol",""],["Escadaria do prédio contemporâneo atrás do Teatro Solís","solis"],["Trailer de lanches 24h em frente ao hotel","hotel"],["Sorveteria de três dias seguidos",""],["Enigma Games","enigma"],["Flora Café","flora"]]],
-["Ficou para a próxima viagem","prox",[["MNAV · Museo Nacional de Artes Visuales (gratuito, terça a domingo, 13h–20h)","mnav"],["Visita guiada da Sala Zitarrosa","zitarrosa"],["Volta completa de E14 pela Rambla, num dia de semana",""],["Museo Torres García","torres"],["Ludoteca e tour patrimonial do sábado",""],["Casa Wang no novo endereço","casawang"],["Enigma Games, para jogar","enigma"],["Plaza Cagancha iluminada à noite","cagancha"]]]
+["Fizemos, e estava no roteiro","fiz",[["Palacio Salvo","salvo"],["Museo Andes 1972","andes"],["Plaza Independencia","pindep"],["Mausoleo de Artigas","mausoleo"],["Estádio Centenário","centenario"],["Pocitos","pocitos"],["Piazzolla na Sala Zitarrosa","zitarrosa"],["Agarrate Catalina","maua"],["Cuatro Pesos de Propina","palco"],["Feira de Tristán Narvaja","tristan"],["Mirador da Intendencia","mirador"],["Mercado Ferrando","ferrando"],["Mercado del Puerto (visita)","mercado"],["Plaza Cagancha iluminada, todas as noites","cagancha"]]],
+["Achamos no caminho, sem estar na lista","achado",[["Museo Figari","figari"],["Café Brasilero, com a foto estilo Eduardo Galeano do Antônio","brasilero"],["Grupo de candombe desfilando",""],["Ginásio de basquete do Peñarol","penarol"],["Escadaria do prédio contemporâneo atrás do Teatro Solís","solis"],["Trailer de lanches 24h em frente ao hotel","hotel"],["Sorveteria de três dias seguidos",""],["Enigma Games","enigma"],["Flora Café","flora"]]],
+["Ficou para a próxima viagem","prox",[["MNAV · Museo Nacional de Artes Visuales (gratuito, terça a domingo, 13h–20h)","mnav"],["Visita guiada da Sala Zitarrosa","zitarrosa"],["Volta completa de E14 pela Rambla, num dia de semana",""],["Museo Torres García","torres"],["Ludoteca e tour patrimonial do sábado",""],["Casa Wang no novo endereço","casawang"],["Enigma Games, para jogar","enigma"]]]
 ];
 
 const PH={"salvo": {"src": "img/salvo.jpg", "page": "https://commons.wikimedia.org/wiki/File:Montevideo_Palacio_Salvo-20110506-RM-114438.jpg", "artist": "Ermell", "lic": "CC BY-SA 4.0"}, "pocitos": {"src": "img/pocitos.jpg", "page": "https://commons.wikimedia.org/wiki/File:2016_Uruguay_-_Montevideo_Playa_de_los_Pocitos_-_Punta_Carretas.jpg", "artist": "Felipe Restrepo Acosta", "lic": "CC BY-SA 4.0"}, "mercado": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mercado%20del%20puerto%20Fachada.JPG?width=960", "page": "https://commons.wikimedia.org/wiki/File:Mercado_del_puerto_Fachada.JPG", "artist": "Rodrigo Pissano", "lic": "CC BY-SA 3.0"}, "pmatriz": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Plaza%20Matriz%20de%20Montevideo.JPG?width=960", "page": "https://commons.wikimedia.org/wiki/File:Plaza_Matriz_de_Montevideo.JPG", "artist": "Guzman Montaño", "lic": "CC BY-SA 3.0"}, "pzabala": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Plaza%20Zabala%20desde%20una%20de%20sus%20esquinas.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:Plaza_Zabala_desde_una_de_sus_esquinas.jpg", "artist": "AlfredoMHG", "lic": "CC BY-SA 3.0"}, "cce": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Centro%20Cultural%20de%20Espa%C3%B1a%20by%20MaxiCiccone.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_de_Espa%C3%B1a_by_MaxiCiccone.jpg", "artist": "MaxiCiccone", "lic": "CC BY-SA 3.0"}, "pasiva18": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/2016%20La%20Pasiva%20en%20av%2018%20de%20Julio%20-%20Montevideo.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:2016_La_Pasiva_en_av_18_de_Julio_-_Montevideo.jpg", "artist": "Felipe Restrepo Acosta", "lic": "CC BY-SA 4.0"}, "rodo": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Monumento%20a%20Jos%C3%A9%20Enrique%20Rod%C3%B3%202017%20002.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:Monumento_a_Jos%C3%A9_Enrique_Rod%C3%B3_2017_002.jpg", "artist": "Photograph by Mike Peel (www.mikepeel.net).", "lic": "CC BY-SA 4.0"}, "letreiro": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Intervencion%20en%20Letras%20de%20Montevideo%20por%20los%20300%20a%C3%B1os%20de%20Montevideo%20-%2020240112dicimouyplr0095.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:Intervencion_en_Letras_de_Montevideo_por_los_300_a%C3%B1os_de_Montevideo_-_20240112dicimouyplr0095.jpg", "artist": "autor no Commons", "lic": "CC BY-SA 4.0"}, "centenario": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Estadio_Centenario_%28vista_a%C3%A9rea%29.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:Estadio_Centenario_%28vista_a%C3%A9rea%29.jpg", "artist": "Marcelo Campi", "lic": "CC BY-SA 2.0"}, "torres": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Montevideo_museo_Torres_Garc%C3%ADa.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:2016_Montevideo_museo_Torres_Garc%C3%ADa.jpg", "artist": "Felipe Restrepo Acosta", "lic": "CC BY-SA 4.0"}, "mausoleo": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Interior_del_Mausoleo_de_Artigas.JPG?width=960", "page": "https://commons.wikimedia.org/wiki/File:Interior_del_Mausoleo_de_Artigas.JPG", "artist": "Jenny Rabosto", "lic": "CC BY-SA 3.0"}, "pindep": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mausoleo_General_Jos%C3%A9_Artigas.JPG?width=960", "page": "https://commons.wikimedia.org/wiki/File:Mausoleo_General_Jos%C3%A9_Artigas.JPG", "artist": "Geramarvi", "lic": "CC BY-SA 3.0"}, "gaucho": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Cerrito_351%2C_entre_Sol%C3%ADs_y_Zabala_Sede_central_del_Banco_de_la_Rep%C3%BAblica_Oriental_del_Uruguay.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:2016_Cerrito_351%2C_entre_Sol%C3%ADs_y_Zabala_Sede_central_del_Banco_de_la_Rep%C3%BAblica_Oriental_del_Uruguay.jpg", "artist": "Felipe Restrepo Acosta", "lic": "CC BY-SA 4.0"}, "zitarrosa": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Rex_y_Sala_Zitarrosa.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:Palacio_Rex_y_Sala_Zitarrosa.jpg", "artist": "JacobinoWunsh", "lic": "CC BY-SA 4.0"}, "mirador": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Intendencia_de_Montevideo_01.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:Intendencia_de_Montevideo_01.jpg", "artist": "Intendencia de Montevideo", "lic": "CC BY-SA 4.0"}, "solis": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_fachada_del_Teatro_Sol%C3%ADs_de_Montevideo.jpg?width=960", "page": "https://commons.wikimedia.org/wiki/File:2016_fachada_del_Teatro_Sol%C3%ADs_de_Montevideo.jpg", "artist": "Felipe Restrepo Acosta", "lic": "CC BY-SA 4.0"}};
@@ -489,25 +528,48 @@ const SYM=["sol","peixe","barco","relogio","ancora","tambor","mate","estrela","m
 document.getElementById("strip").innerHTML=SYM.map((s,i)=>'<div style="background:'+SYC[i%6]+'">'+ico(s,SYC[i%6]==="#1f4e8c"||SYC[i%6]==="#b4472d"?"#fffaf0":"#1c1813")+"</div>").join("");
 const credit=f=>f?'<a href="'+esc(f.page)+'" target="_blank" rel="noopener">Foto: '+esc(f.artist||"autor no Commons")+" · "+esc(f.lic)+"</a>":"";
 const imgOf=id=>PH[id]&&PH[id].src;
+const MD=typeof MEDIA!=="undefined"?MEDIA:[];
+const DAYN={"17":"qui 17/12","18":"sex 18/12","19":"sáb 19/12","20":"dom 20/12"},DAYS_S={"ida":"Ida","17":"Qui 17","18":"Sex 18","19":"Sáb 19","20":"Dom 20","volta":"Volta"};
+const mOf=id=>MD.filter(m=>m.p===id);
+const IC_F='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.8"/></svg>';
+const IC_V='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+function mbtns(id){const m=mOf(id),f=m.findIndex(x=>x.k==="f"),v=m.findIndex(x=>x.k==="v"),nf=m.filter(x=>x.k==="f").length,nv=m.length-nf;
+return (nf?'<button type="button" class="mib" data-lb="p:'+id+':'+f+'" aria-label="Ver '+nf+' foto'+(nf>1?"s":"")+'">'+IC_F+nf+"</button>":"")+(nv?'<button type="button" class="mib v" data-lb="p:'+id+':'+v+'" aria-label="Ver '+nv+' vídeo'+(nv>1?"s":"")+'">'+IC_V+nv+"</button>":"")}
+const coverOf=id=>{const m=mOf(id);return m.length?m[0].po:imgOf(id)};
+const whenOf=id=>{const s=new Set();DAYS.forEach(d=>d.s.forEach(x=>{if(x[3].includes(id))s.add(d.k)}));mOf(id).forEach(m=>s.add(m.d));return Object.keys(DAYS_S).filter(k=>s.has(k)).map(k=>DAYS_S[k]).join(", ")};
+const thumbs=(list,key)=>'<div class="mstrip">'+list.map((m,i)=>'<button type="button" class="th'+(m.k==="v"?" v":"")+'" data-lb="'+key+':'+i+'" aria-label="'+esc(m.c)+'"><img src="'+m.po+'" alt="" loading="lazy">'+(m.k==="v"?'<span class="pl2">'+IC_V+"</span>":"")+"</button>").join("")+"</div>";
 
 /* ---------- ficha ---------- */
 const dlg=document.getElementById("dlg");
-function openPlace(id){const p=byId[id];if(!p)return;const f=PH[id];
+function openPlace(id){const p=byId[id];if(!p)return;const pm=mOf(id);const f=pm.length?{src:pm[0].po,own:1}:PH[id];
 const mq=encodeURIComponent(p.n+", "+p.a+", Montevideo, Uruguay");
 const igH=p.ig?"https://www.instagram.com/"+encodeURIComponent(p.ig.replace("@",""))+"/":"https://www.google.com/search?q="+encodeURIComponent('site:instagram.com "'+p.n.replace(/\s*[·(].*$/,"")+'" Montevideo');
 const see2='<div class="see2"><a class="igb" href="'+igH+'" target="_blank" rel="noopener">'+(p.ig?"Instagram<small>"+esc(p.ig)+"</small>":"Procurar no Instagram<small>perfil não confirmado</small>")+'</a><a class="phb" href="https://www.google.com/maps/search/?api=1&query='+mq+'" target="_blank" rel="noopener">Fotos do lugar<small>no Google Maps</small></a></div>';
-const rows=[["Na viagem",esc(p.d)],["Endereço",esc(p.a)],["No mapa",esc(p.geo)]];
-document.getElementById("dc").innerHTML='<div class="mi" style="'+(f?"background-image:url('"+esc(f.src)+"')":"background:"+CAT[p.c][2]+";display:flex;align-items:center;justify-content:center")+'">'+(f?"":'<span style="width:110px;height:110px;display:block">'+svgP(p)+"</span>")+'<button class="x" id="dx" aria-label="Fechar">×</button>'+(f?'<div class="credit">'+credit(f)+"</div>":"")+'</div><div class="mb"><p style="margin:0;font-weight:800;color:'+CAT[p.c][1]+'"><span class="dot" style="background:'+CAT[p.c][1]+'"></span> '+CAT[p.c][0]+" · "+esc(p.b)+'</p><h3 id="dt">'+esc(p.n)+"</h3>"+see2+"<dl>"+rows.map(r=>"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>").join("")+'</dl><div class="act">'+(typeof p.lat==="number"?'<button class="go" data-map="'+esc(p.id)+'">Ver no mapa</button>':"")+"</div></div>";
+const wh=whenOf(id);const rows=[["Na viagem",esc(p.d)],wh?["Quando",esc(wh)]:0,["Endereço",esc(p.a)],["No mapa",esc(p.geo)]].filter(Boolean);
+document.getElementById("dc").innerHTML='<div class="mi" style="'+(f?"background-image:url('"+esc(f.src)+"')":"background:"+CAT[p.c][2]+";display:flex;align-items:center;justify-content:center")+'">'+(f?"":'<span style="width:110px;height:110px;display:block">'+svgP(p)+"</span>")+'<button class="x" id="dx" aria-label="Fechar">×</button>'+(f&&!f.own?'<div class="credit">'+credit(f)+"</div>":"")+'</div><div class="mb"><p style="margin:0;font-weight:800;color:'+CAT[p.c][1]+'"><span class="dot" style="background:'+CAT[p.c][1]+'"></span> '+CAT[p.c][0]+" · "+esc(p.b)+'</p><h3 id="dt">'+esc(p.n)+"</h3>"+(pm.length?'<div class="mrow"><b>Nossas fotos e vídeos</b>'+mbtns(id)+"</div>"+thumbs(pm,"p:"+id):"")+see2+"<dl>"+rows.map(r=>"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>").join("")+'</dl><div class="act">'+(typeof p.lat==="number"?'<button class="go" data-map="'+esc(p.id)+'">Ver no mapa</button>':"")+"</div></div>";
 if(!dlg.open)dlg.showModal();document.getElementById("dx").focus()}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.id==="dx")dlg.close();const m=e.target.closest("[data-map]");if(m){dlg.close();focusPlace(m.dataset.map)}});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-place]");if(b){e.preventDefault();openPlace(b.dataset.place)}});
+document.addEventListener("click",e=>{const l=e.target.closest("[data-lb]");if(l){e.preventDefault();e.stopPropagation();const[t,k,i]=l.dataset.lb.split(":");lbOpen(t==="p"?mOf(k):MD.filter(m=>m.d===k),+i);return}const b=e.target.closest("[data-place]");if(b){e.preventDefault();openPlace(b.dataset.place)}});
+/* ---------- galeria (lightbox) ---------- */
+let LB=[],LI=0;const lb=document.getElementById("lb"),lbm=document.getElementById("lbm");
+function lbOpen(list,i){if(!list.length)return;LB=list;LI=Math.max(0,Math.min(i,list.length-1));if(dlg.open)dlg.close();lb.hidden=false;document.documentElement.style.overflow="hidden";lbShow();document.getElementById("lbx").focus()}
+function lbShow(){const m=LB[LI],p=m.p&&byId[m.p];
+lbm.innerHTML=m.k==="v"?'<video src="'+m.s+'" poster="'+m.po+'" controls playsinline autoplay preload="metadata"></video>':'<img src="'+m.s+'" alt="'+esc(m.c)+'">';
+document.getElementById("lbc").innerHTML="<b>"+esc(m.c)+"</b>"+(p?' · <button type="button" class="lbpl" data-place="'+p.id+'">'+esc(p.n)+"</button>":"")+"<br>"+(m.k==="v"?"Vídeo":"Foto")+" · "+DAYS_S[m.d]+(m.t!=="—"?" · story publicado às "+m.t.replace(":","h"):"")+(m.l?' · <a href="'+m.l+'" target="_blank" rel="noopener">ver o reel completo no Instagram</a>':"");
+document.getElementById("lbn").textContent=(LI+1)+" de "+LB.length;const one=LB.length<2;document.getElementById("lbp").hidden=one;document.getElementById("lbnx").hidden=one}
+function lbGo(n){LI=(LI+n+LB.length)%LB.length;lbShow()}
+function lbClose(){lbm.innerHTML="";lb.hidden=true;document.documentElement.style.overflow=""}
+document.getElementById("lbx").onclick=lbClose;document.getElementById("lbp").onclick=()=>lbGo(-1);document.getElementById("lbnx").onclick=()=>lbGo(1);
+lb.addEventListener("click",e=>{if(e.target===lb||e.target===lbm)lbClose();if(e.target.closest(".lbpl"))lbClose()});
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1)});
+let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50&&!(e.target.closest&&e.target.closest("video")))lbGo(dx<0?1:-1)});
 
 /* ---------- dia a dia ---------- */
 const BD={fix:'<span class="badge b-fix">Destaque</span>',achado:'<span class="badge b-ach">Achado no caminho</span>',regra:'<span class="badge b-warn">Regra nova</span>',apr:'<span class="badge b-warn">Aprendizado</span>',nao:'<span class="badge b-nao">Não deu</span>'};
 const dch=document.getElementById("dchips");
 dch.innerHTML=DAYS.map(d=>'<button data-d="'+d.k+'" aria-pressed="false">'+d.lab+"</button>").join("");
 function day(k){const d=DAYS.find(x=>x.k===k)||DAYS[0];dch.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===d.k));const ph=d.ph&&imgOf(d.ph);const i=DAYS.indexOf(d);
-document.getElementById("dayview").innerHTML='<div class="dayhead"><div class="tx"><h3>'+d.t+"</h3><p>"+d.wx+'</p></div>'+(ph?'<div class="ph" style="background-image:url(\''+esc(ph)+'\')"></div>':'<div class="ph" style="background:#1f4e8c;display:flex;align-items:center;justify-content:center"><span style="width:120px;height:120px;display:block">'+ico(d.ic,"#fffaf0",2.6)+"</span></div>")+'</div><div class="tl">'+d.s.map(s=>'<div class="slot'+(s[2]==="fix"?" fix":"")+'"><span class="t">'+s[0]+"</span><div>"+(BD[s[2]]?BD[s[2]]+"<br>":"")+"<p>"+s[1]+"</p>"+(s[3].length?'<div class="pls">'+s[3].filter(id=>byId[id]).map(id=>'<button class="pl" data-place="'+id+'"><span class="dot" style="background:'+CAT[byId[id].c][1]+'"></span>'+esc(byId[id].n)+"</button>").join("")+"</div>":"")+"</div></div>").join("")+'</div><div class="dnav">'+(i>0?'<button class="small" data-go="'+DAYS[i-1].k+'">← '+DAYS[i-1].lab+"</button>":"<span></span>")+(i<DAYS.length-1?'<button class="small" data-go="'+DAYS[i+1].k+'">'+DAYS[i+1].lab+" →</button>":"")+"</div>"}
+document.getElementById("dayview").innerHTML='<div class="dayhead"><div class="tx"><h3>'+d.t+"</h3><p>"+d.wx+'</p></div>'+(ph?'<div class="ph" style="background-image:url(\''+esc(ph)+'\')"></div>':'<div class="ph" style="background:#1f4e8c;display:flex;align-items:center;justify-content:center"><span style="width:120px;height:120px;display:block">'+ico(d.ic,"#fffaf0",2.6)+"</span></div>")+'</div><div class="tl">'+d.s.map(s=>'<div class="slot'+(s[2]==="fix"?" fix":"")+'"><span class="t">'+s[0]+"</span><div>"+(BD[s[2]]?BD[s[2]]+"<br>":"")+"<p>"+s[1]+"</p>"+(s[3].length?'<div class="pls">'+s[3].filter(id=>byId[id]).map(id=>'<button class="pl" data-place="'+id+'"><span class="dot" style="background:'+CAT[byId[id].c][1]+'"></span>'+esc(byId[id].n)+(mOf(id).length?'<span class="plm">'+(mOf(id).some(m=>m.k==="f")?IC_F:"")+(mOf(id).some(m=>m.k==="v")?IC_V:"")+"</span>":"")+"</button>").join("")+"</div>":"")+"</div></div>").join("")+"</div>"+(()=>{const dm=MD.filter(m=>m.d===d.k);return dm.length?'<div class="dgal"><h4>Fotos e vídeos do dia ('+dm.length+')</h4><p class="note">Os stories publicados neste dia. Os que têm lugar certo também aparecem na ficha do lugar.</p>'+thumbs(dm,"d:"+d.k)+"</div>":""})()+'<div class="dnav">'+(i>0?'<button class="small" data-go="'+DAYS[i-1].k+'">← '+DAYS[i-1].lab+"</button>":"<span></span>")+(i<DAYS.length-1?'<button class="small" data-go="'+DAYS[i+1].k+'">'+DAYS[i+1].lab+" →</button>":"")+"</div>"}
 dch.addEventListener("click",e=>{const b=e.target.closest("button");if(b)day(b.dataset.d)});
 document.getElementById("dayview").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){day(b.dataset.go);document.getElementById("dias").scrollIntoView({behavior:"smooth"})}});
 day("ida");
@@ -516,7 +578,7 @@ day("ida");
 let map=null,layer=null,cats=new Set(Object.keys(CAT)),marks={};
 const cch=document.getElementById("cchips");
 cch.innerHTML=Object.keys(CAT).map(c=>'<button data-c="'+c+'" aria-pressed="true"><span class="dot" style="background:'+CAT[c][1]+'"></span>'+CAT[c][0]+" ("+PIN.filter(p=>p.c===c).length+")</button>").join("");
-function popup(p){const f=PH[p.id];return '<div class="pop">'+(f?'<img src="'+esc(f.src)+'" alt="" loading="lazy">':"")+'<div class="b"><h4>'+esc(p.n)+'</h4><p class="note" style="margin:0 0 4px">'+esc(p.a)+"</p><p>"+esc(p.d)+'</p><div class="act"><button class="go" data-place="'+p.id+'">Ficha</button></div></div></div>'}
+function popup(p){const c=coverOf(p.id);return '<div class="pop">'+(c?'<img src="'+esc(c)+'" alt="" loading="lazy">':"")+'<div class="b"><h4>'+esc(p.n)+'</h4><p class="note" style="margin:0 0 4px">'+esc(p.a)+"</p><p>"+esc(p.d)+'</p>'+(mOf(p.id).length?'<div class="pmb">'+mbtns(p.id)+"</div>":"")+'<div class="act"><button class="go" data-place="'+p.id+'">Ficha</button></div></div></div>'}
 function pins(){if(!map)return;layer.clearLayers();marks={};PIN.filter(p=>cats.has(p.c)).forEach(p=>{const h=p.c==="hotel";const sz=h?40:32;const ic=L.divIcon({className:"",html:'<div class="pin'+(h?" h":"")+'" style="background:'+CAT[p.c][1]+';width:'+sz+'px;height:'+sz+'px;padding:4px">'+ico(kindOf(p),"#fff",3.4)+"</div>",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],popupAnchor:[0,-sz/2]});
 marks[p.id]=L.marker([p.lat,p.lon],{icon:ic,title:p.n,alt:p.n,zIndexOffset:h?1000:0}).bindPopup(popup(p),{maxWidth:260,minWidth:260}).addTo(layer)})}
 function fitAll(){const pts=PIN.map(p=>[p.lat,p.lon]);if(pts.length)map.fitBounds(pts,{padding:[24,24]})}
@@ -527,6 +589,12 @@ function focusPlace(id){const p=byId[id];if(!p||typeof p.lat!=="number")return;i
 document.getElementById("mapa").scrollIntoView({behavior:"smooth"});initMap();setTimeout(()=>{map.invalidateSize();map.setView([p.lat,p.lon],17);marks[id]&&marks[id].openPopup()},450)}
 cch.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;cats.has(c)?cats.delete(c):cats.add(c);b.setAttribute("aria-pressed",cats.has(c));pins()});
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){initMap();io.disconnect()}},{rootMargin:"300px"});io.observe(document.getElementById("map"))}else initMap();
+
+/* ---------- lugares ---------- */
+const card=p=>{const c=coverOf(p.id),own=mOf(p.id).length;return '<div class="card" data-place="'+p.id+'" role="button" tabindex="0"><div class="im'+(c?"":" ph")+'" style="'+(c?"background-image:url('"+esc(c)+"')":"background:"+CAT[p.c][2])+'">'+(c?"":svgP(p))+'<span class="tag"><span class="dot" style="background:'+CAT[p.c][1]+'"></span>'+esc(p.b)+"</span>"+(c&&!own?'<span class="ilu">Foto ilustrativa</span>':"")+(own?'<span class="cmb">'+mbtns(p.id)+"</span>":"")+'</div><div class="bd"><h4>'+esc(p.n)+'</h4><span class="ad">'+esc(p.a)+"</span>"+(whenOf(p.id)?'<span class="pr">'+esc(whenOf(p.id))+"</span>":"")+'<span class="hr">'+esc(p.d)+"</span></div></div>"};
+const CORD=[["see","Visitamos"],["show","Shows"],["food","Comer"],["achado","Achados no caminho"],["hotel","Hotel e terminal"],["prox","Para a próxima"]];
+document.getElementById("cards").innerHTML=CORD.map(g=>{const ps=P.filter(p=>g[0]==="hotel"?["hotel","transp"].includes(p.c):p.c===g[0]);return '<h3 class="g"><span class="dot" style="background:'+CAT[g[0]][1]+';width:16px;height:16px"></span>'+g[1]+" ("+ps.length+')</h3><div class="grid">'+ps.map(card).join("")+"</div>"}).join("");
+document.getElementById("cards").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&(e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();openPlace(c.dataset.place)}});
 
 /* ---------- números ---------- */
 const NUM=[
